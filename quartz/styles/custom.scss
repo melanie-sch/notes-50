@@ -1,3 +1,217 @@
 @use "./variables.scss" as *;
 
-// put your custom CSS here!
+$border-radius: 6px;
+$border-width: 1px;
+$arrow-down-left-icon: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLWNvcm5lci1kb3duLWxlZnQgcHJldmlldy1pY29uIj48cGF0aCBkPSJNMjAgNHY3YTQgNCAwIDAgMS00IDRINCIvPjxwYXRoIGQ9Im05IDEwLTUgNSA1IDUiLz48L3N2Zz4=);
+$search-icon: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgY2xhc3M9Imx1Y2lkZSBsdWNpZGUtc2VhcmNoLWljb24gbHVjaWRlLXNlYXJjaCI+PHBhdGggZD0ibTIxIDIxLTQuMzQtNC4zNCIvPjxjaXJjbGUgY3g9IjExIiBjeT0iMTEiIHI9IjgiLz48L3N2Zz4=);
+
+hr {
+    height: $border-width;
+}
+
+// Set default border radius
+
+img,
+pre,
+audio,
+video,
+iframe.pdf,
+.search>.search-button,
+.note-properties,
+.note-properties .note-properties-tags .tag-link,
+.callout {
+    border-radius: $border-radius;
+}
+
+// Checkboxes
+
+input[type="checkbox"] {
+    border-radius: $border-radius;
+    border-width: $border-width;
+}
+
+input[type=checkbox]:checked::after {
+    height: 7px;
+    width: 3px;
+}
+
+// Code
+
+pre {
+    padding: 0.8rem;
+}
+
+:not(pre)>code {
+    border-radius: $border-radius;
+    background: var(--light);
+    border: 1px solid var(--gray);
+    padding: .1rem .4rem;
+}
+
+// Links
+
+a.internal,
+a.internal-link-alias,
+a.external,
+.breadcrumb-element > a {
+    background-color: transparent;
+    font-weight: 600;
+    border-radius: 0;
+    padding: 0;
+    text-decoration: underline 1px;
+}
+
+a.external .external-icon {
+    padding-left: 2px;
+}
+
+// Callouts
+
+.callout .callout-title {
+    gap: 0.6rem;
+}
+
+// Explorer
+
+.explorer-content ul li > a.active {
+    color: var(--secondary);
+}
+
+// Page title
+
+.page-title {
+    font-size: 1.6rem;
+
+    a {
+        font-weight: 700;
+    }
+}
+
+@media (max-width:800px) {
+    h2.page-title {
+        font-size: 1.33rem;
+    }
+}
+
+// Table of contents
+
+.toc ul li > a {
+    font-weight: 600;
+}
+
+// Search
+
+.search>.search-button {
+    border-width: $border-width;
+}
+
+.search>.search-container {
+    transition: background-color .2s;
+}
+
+.search>.search-container.active {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background-color: var(--light);
+}
+
+.search .search-layout>.results-container .result-card>p,
+.search .search-layout>.results-container .result-card>h3 {
+    color: var(--darkgray);
+}
+
+.search>.search-button svg {
+    background-color: var(--darkgray);
+    width: 18px;
+    height: 18px;
+    mask-image: $search-icon;
+}
+
+.search .search-preview>.preview-container .highlight {
+    background: color-mix(in srgb, var(--tertiary) 30%, #fff0);
+}
+
+// Properties
+
+.note-properties {
+    margin: 2rem 0;
+
+    .note-properties-header {
+        padding: .6rem .8rem;
+    }
+
+    .note-properties-key {
+        text-transform: uppercase;
+        color: var(--darkgray);
+    }
+
+    .note-properties-link:hover {
+        color: var(--tertiary);
+    }
+
+    .note-properties-tags .tag-link {
+        display: block;
+        border-radius: $border-radius;
+        border: 1px solid var(--secondary);
+        padding: .1rem .4rem;
+        margin-right: 0.4rem;
+        font-size: .85rem;
+        text-decoration: none;
+
+        &:hover {
+            color: var(--tertiary);
+            border-color: var(--tertiary);
+        }
+
+    }
+
+    .note-properties-tags .note-properties-separator {
+        display: none;
+    }
+
+}
+
+// Tags
+
+ul.tags {
+    list-style: none;
+    padding-left: 0;
+
+    li { 
+        display: inline-block;
+        margin-right: .4rem;
+    }
+
+    li > a {
+        display: block;
+        border-radius: $border-radius;
+        border: 1px solid var(--secondary);
+        padding: .1rem .4rem;
+        font-size: 0.85rem;
+        text-decoration: none;
+
+        &:hover {
+            border-color: var(--tertiary);
+        }
+    }
+}
+
+// Folder and tag pages
+
+li.section-li>.section {
+    grid-template-columns: fit-content(8em) 1fr 1fr;
+}
+
+// Backlinks
+
+.backlinks>h3::before {
+    content: '';
+    display: inline-block;
+    height: 16px;
+    width: 16px;
+    vertical-align: middle;
+    background-color: var(--darkgray);
+    mask-image: $arrow-down-left-icon;
+    -webkit-mask-image: $arrow-down-left-icon;
+    margin-right: 8px;
+}
